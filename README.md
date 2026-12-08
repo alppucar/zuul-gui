@@ -21,5 +21,14 @@ Das Fenster kannst du im NetBeans-Designer bearbeiten: `src/zuul/GUI.java` öffn
 | `Spiel` | Spiellogik: `spielen()` liefert den Begrüßungstext, `ausfuehren(String)` liefert die Antwort |
 | `Parser`, `Befehl`, `Befehlswoerter` | Eingabe in Befehle umwandeln |
 | `Raum`, `Gegenstand` | Räume mit Ausgängen und Gegenständen |
+| `Spieler` | Blatt 5: Name, Rucksack (ArrayList) und Kraft; `fuegeHinzu`, `getInventarAsString` |
 
-Änderungen der Übung vom 01.12. sind im Quelltext mit `// Übung 01.12.:` markiert.
+## Befehle im Spiel
+
+`go <richtung>`, `look`, `help`, `quit`, **`take <name>`** (Gegenstand aufnehmen, z. B. `take laptop`), **`inventory`** (Rucksack anzeigen). Die Kraft des Spielers ist 10.0: Ist der Gegenstand zu schwer, bleibt er im Raum.
+
+## Dokumentation (Aufgabenblatt Klassenentwurf 5)
+
+Im Ordner `Dokumentation/`: `Blatt5_Loesungen.docx` / `.pdf` (Antworten zu Aufgabe 1–3, Anwendungsfallbeschreibung), `Klassendiagramm_Spieler_Blatt5.png`, `Anwendungsfalldiagramm_Gegenstand_aufnehmen.png`.
+
+Änderungen der Übung vom 01.12. sind im Quelltext mit `// Übung 01.12.:` markiert, die von Blatt 5 mit `// Blatt 5:`.

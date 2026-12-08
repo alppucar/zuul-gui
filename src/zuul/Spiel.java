@@ -25,6 +25,9 @@ class Spiel
     // Es merkt sich, ob der Spieler "quit" eingegeben hat. Die GUI fragt es mit istBeendet() ab,
     // weil verarbeiteBefehl() jetzt einen String statt eines boolean zurückgibt.
     private boolean beendet;
+    // Blatt 5: Neues Attribut spieler vom Typ Spieler. Das Spiel besitzt genau einen Spieler (Spiel 1 --- 1 Spieler);
+    // der Spieler trägt die aufgenommenen Gegenstände in seinem Rucksack.
+    private Spieler spieler;
 
     /**
      * Erzeuge ein Spiel und initialisiere die interne Raumkarte.
@@ -36,6 +39,8 @@ class Spiel
         raeumeAnlegen();
         // Ein neues Parser-Objekt wird erzeugt (Instanziierung) und im Attribut parser gespeichert.
         parser = new Parser();
+        // Blatt 5: Ein Spieler-Objekt wird erzeugt (Konstruktor Spieler(String) mit dem Parameter "Alp").
+        spieler = new Spieler("Alp");
         // Übung 01.12.: Das Spiel läuft noch (Attribut beendet = false).
         beendet = false;
     }
@@ -219,6 +224,12 @@ class Spiel
         else if (befehlswort.equals("look"))
             ausgabe = umsehen();
         // Bei "quit" entscheidet die Methode beenden(), ob wirklich beendet wird.
+        // Blatt 5: Neuer Befehl "take": Der Spieler nimmt einen Gegenstand aus dem Raum auf.
+        else if (befehlswort.equals("take"))
+            ausgabe = nimmAuf(befehl);
+        // Blatt 5: Neuer Befehl "inventory": Der Inhalt des Rucksacks wird angezeigt.
+        else if (befehlswort.equals("inventory"))
+            ausgabe = spieler.getInventarAsString();
         else if (befehlswort.equals("quit")) {
             ausgabe = beenden(befehl);
         }
@@ -253,6 +264,38 @@ class Spiel
         // Die lange Raumbeschreibung (Beschreibung + Ausgänge + Gegenstände) wird zurückgegeben.
         // Übung 01.12.: ALT: System.out.println(aktuellerRaum.gibLangeBeschreibung()); NEU: return.
         return aktuellerRaum.gibLangeBeschreibung();
+    }
+
+    /**
+     * Blatt 5, Aufgabe 3: "take <name>" wurde eingegeben. Der Spieler versucht, einen Gegenstand
+     * aus dem aktuellen Raum in seinen Rucksack zu legen.
+     * @param befehl Der Befehl; sein zweites Wort ist der Name des Gegenstands.
+     * @return Eine Meldung über Erfolg oder Misserfolg.
+     */
+    // Blatt 5: Neue private Methode nimmAuf mit Parameter befehl und Rückgabewert String (wie wechsleRaum).
+    // Sie setzt den Anwendungsfall "Gegenstand aufnehmen" um (siehe Dokumentation).
+    private String nimmAuf(Befehl befehl)
+    {
+        // Ausnahme: Ohne zweites Wort (nur "take") wissen wir nicht, was gemeint ist.
+        if(!befehl.hatZweitesWort()) {
+            return "Was m\u00f6chten Sie nehmen?";
+        }
+        // Das zweite Wort ist der Name des Gegenstands, z.B. "buch" (Schlüssel der HashMap im Raum).
+        String name = befehl.gibZweitesWort();
+        // Gegenstand im Raum suchen: gibGegenstand() liefert das Objekt oder null (ohne es zu entfernen!).
+        Gegenstand gegenstand = aktuellerRaum.gibGegenstand(name);
+        // Ausnahme: Es gibt keinen Gegenstand mit diesem Namen in diesem Raum.
+        if (gegenstand == null) {
+            return "Hier gibt es keinen Gegenstand '" + name + "'.";
+        }
+        // Der Spieler versucht, den Gegenstand aufzunehmen. fuegeHinzu prüft intern die Kraft (pruefeObKraft).
+        if (spieler.fuegeHinzu(gegenstand)) {
+            // Erfolg: Erst jetzt wird der Gegenstand aus dem Raum entfernt (sonst ginge er bei "zu schwer" verloren).
+            aktuellerRaum.entferneGegenstand(name);
+            return "Sie haben '" + name + "' aufgenommen: " + gegenstand.gibLangeBeschreibung();
+        }
+        // Misserfolg: fuegeHinzu hat false geliefert, der Gegenstand bleibt im Raum liegen.
+        return "Der Gegenstand '" + name + "' ist zu schwer. Ihre Kraft reicht nicht mehr aus.";
     }
 
     /**

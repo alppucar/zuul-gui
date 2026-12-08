@@ -17,8 +17,10 @@ class Befehlswoerter
     // Blatt 3, Aufgabe 5.1: Der Befehl "look" steht im Array (wird jetzt auch in Spiel verarbeitet).
     // Blatt 4, Aufgabe 2.1: Das ist genau diese Aufgabe - "look" ist hier schon eingetragen (Array-Element).
     private static final String gueltigeBefehle[] = {
-        "go", "quit", "help", "look"
+        "go", "quit", "help", "look", "take", "inventory"
     };
+    // Blatt 5: Neue Befehlswörter "take" (Gegenstand aufnehmen) und "inventory" (Rucksack anzeigen).
+    // Weil gibAlleBefehleAlsString() das Array durchläuft, erscheinen sie automatisch in der Hilfe (help).
 
     /**
      * Konstruktor - initialisiere die Befehlswörter.

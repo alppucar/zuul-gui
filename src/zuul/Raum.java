@@ -89,6 +89,19 @@ class Raum
     }
 
     /**
+     * Blatt 5, Aufgabe 3: Entferne einen Gegenstand aus diesem Raum (z.B. weil der Spieler ihn aufgenommen hat).
+     * @param name Der Name des Gegenstands (Schlüssel).
+     * @return Der entfernte Gegenstand oder null, wenn er nicht in diesem Raum lag.
+     */
+    // Blatt 5: Neue verändernde Methode entferneGegenstand mit Parameter name und Rückgabewert Gegenstand.
+    // Sie ist das Gegenstück zu gegenstandAblegen(): put(...) legt hinein, remove(...) nimmt heraus.
+    public Gegenstand entferneGegenstand(String name)
+    {
+        // remove(schluessel) löscht den Eintrag aus der HashMap und liefert den gelöschten Wert (oder null).
+        return gegenstaende.remove(name);
+    }
+
+    /**
      * Aufgabe 3.2: Definiere einen Ausgang dieses Raums.
      * @param richtung Die Richtung des Ausgangs (z.B. "north", "up").
      * @param raum     Der Raum, der in dieser Richtung liegt.
